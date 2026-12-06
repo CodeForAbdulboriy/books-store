@@ -87,7 +87,7 @@ const Header = () => {
                             {showed.map((item) => (
                                 <Link
                                     key={item.id}
-                                    to={`/book/${item.id}`}
+                                    to={`/book-eng/${item.id}`}
                                     className="
                                         block px-4 py-3
                                         hover:bg-gray-100

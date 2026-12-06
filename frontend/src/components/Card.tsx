@@ -4,7 +4,7 @@ type propsType = {
     id: string,
     name: string,
     author: string,
-    genre: string,
+    category: string,
     price: number,
     available: boolean,
     image: string,
@@ -57,7 +57,7 @@ const Card = (props: propsType) => {
                     tracking-widest
                     uppercase
                 ">
-                    {props.genre}
+                    {props.category}
                 </p>
 
                 <h3 className="

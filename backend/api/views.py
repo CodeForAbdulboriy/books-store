@@ -86,12 +86,9 @@ class BookView(APIView):
 
             return Response(serializer.data, status=200)
         else:
-            data = Book.objects.filter(id=id)
+            data = Book.objects.get(id=id)
 
-            if not data.exists():
-                return Response("Данной книги не существует", status=404)
-
-            serializer = BookSerializer(data, many=True)
+            serializer = BookSerializer(data)
 
             return Response(serializer.data, status=200)
 

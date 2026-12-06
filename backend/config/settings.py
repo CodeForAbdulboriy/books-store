@@ -30,7 +30,9 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost'
+]
 
 
 # Application definition
@@ -140,7 +142,7 @@ MAILERS = {
 
 
 CORS_ALLOWED_ORIGINS = [
-    'http://locahost:5137'
+    'http://localhost:5173'
 ]
 
 CORS_ALLOW_CREDENTIALS = True

@@ -15,3 +15,4 @@ class Book(models.Model):
     isAvailable = models.BooleanField()
     price = models.IntegerField()
     value = models.TextField()
+    category = models.CharField(default="not writed")

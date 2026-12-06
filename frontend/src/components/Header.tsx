@@ -117,7 +117,7 @@ const Header = () => {
 
                     <Link to="/eng" className="text-center">
                         <Languages className="mx-auto" />
-                        <h1 className="text-sm">Английский</h1>
+                        <h1 className="text-sm">English version</h1>
                     </Link>
                 </div>
 

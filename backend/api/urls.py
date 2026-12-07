@@ -11,7 +11,7 @@ urlpatterns = [
 
     # Users management
     path('user/get/', userView.as_view()),
-    path('user/get/<str:id>', userView.as_view()),
+    path('user/get/<str:username>', userView.as_view()),
     path('user/post/', userView.as_view()),
     path('user/patch/<int:id>', userView.as_view()),
     path('user/delete/<int:id>', userView.as_view())

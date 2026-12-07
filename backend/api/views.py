@@ -9,15 +9,15 @@ from .serializers import userSerializer
 
 # User view
 class userView(APIView):
-    def get(self, request, id=None):
-        if id is None:
+    def get(self, request, username=None):
+        if username is None:
             data = User.objects.all()
 
             serializer = userSerializer(data, many=True)
 
             return Response(serializer.data, status=200)
         else:
-            data = User.objects.filter(id=id)
+            data = User.objects.filter(username=username)
 
             if not data.exists():
                 return Response("Данного пользователя не существует", status=404)

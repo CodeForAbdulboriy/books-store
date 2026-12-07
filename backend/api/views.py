@@ -9,22 +9,27 @@ from .serializers import userSerializer
 
 # User view
 class userView(APIView):
-    def get(self, request, username=None):
-        if username is None:
+    def get(self, request, username=None, password=None):
+        if username is None and password is None:
             data = User.objects.all()
 
             serializer = userSerializer(data, many=True)
 
             return Response(serializer.data, status=200)
-        else:
-            data = User.objects.filter(username=username)
 
-            if not data.exists():
+        if username is not None and password is not None:
+            try:
+                user = User.objects.get(username=username)
+
+                if not user.check_password(password):
+                    return Response("Неправильный пароль", status=400)
+
+                serializer = userSerializer(user)
+
+                return Response(serializer.data, status=200)
+            
+            except User.DoesNotExist:
                 return Response("Данного пользователя не существует", status=404)
-
-            serializer = userSerializer(data, many=True)
-
-            return Response(serializer.data, status=200)
 
     def post(self, request):
         data = request.data

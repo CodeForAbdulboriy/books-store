@@ -29,6 +29,9 @@ class userView(APIView):
     def post(self, request):
         data = request.data
 
+        if not data:
+            return Response("Данные не вписаны", status=404)
+
         User.objects.create_user(
             username=data["username"],
             password=data["password"]

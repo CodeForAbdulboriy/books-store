@@ -105,7 +105,7 @@ const Header = () => {
                     flex justify-center gap-20
                     md:gap-10 shrink-0
                 ">
-                    <Link to="/reg" className="text-center">
+                    <Link to="/reg-eng" className="text-center">
                         <User className="mx-auto" />
                         <h1 className="text-sm">Registration</h1>
                     </Link>

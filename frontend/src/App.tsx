@@ -1,9 +1,11 @@
 import { Routes, Route } from "react-router-dom"
 import Home from "./pages/Home"
 import Book from "./pages/Book"
+import Register from "./pages/Register"
 
 import HomeEng from "./pages/english/HomeEng"
 import BookEng from "./pages/english/BookEng"
+import RegisterEng from "./pages/english/RegisterEng"
 
 const App = () => {
   return (
@@ -12,10 +14,12 @@ const App = () => {
         {/* Русская версия */}
         <Route path="/" element={ <Home /> } />
         <Route path="/book/:id" element={ <Book /> } />
+        <Route path="/reg" element={ <Register /> } />
 
         {/* Английская версия */}
         <Route path="/eng" element={ <HomeEng />} />
         <Route path="/book-eng/:id" element={ <BookEng /> } />
+        <Route path="/reg-eng" element={ <RegisterEng /> } />
       </Routes>
     </>
   )

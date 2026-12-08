@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom"
 import Home from "./pages/Home"
 import Book from "./pages/Book"
 import Register from "./pages/Register"
+import Login from "./pages/Login"
 
 import HomeEng from "./pages/english/HomeEng"
 import BookEng from "./pages/english/BookEng"
@@ -15,6 +16,7 @@ const App = () => {
         <Route path="/" element={ <Home /> } />
         <Route path="/book/:id" element={ <Book /> } />
         <Route path="/reg" element={ <Register /> } />
+        <Route path="/log" element={ <Login /> } />
 
         {/* Английская версия */}
         <Route path="/eng" element={ <HomeEng />} />

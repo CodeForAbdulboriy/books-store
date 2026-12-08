@@ -29,9 +29,7 @@ class userView(APIView):
 
                 token = RefreshToken.for_user(user)
 
-                return Response({
-                    "token": str(token.access_token)                    
-                }, status=200)
+                return Response(str(token.access_token), status=200)
             
             except User.DoesNotExist:
                 return Response("Данного пользователя не существует", status=404)

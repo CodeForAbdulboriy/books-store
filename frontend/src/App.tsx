@@ -7,6 +7,7 @@ import Login from "./pages/Login"
 import HomeEng from "./pages/english/HomeEng"
 import BookEng from "./pages/english/BookEng"
 import RegisterEng from "./pages/english/RegisterEng"
+import LoginEng from "./pages/english/LoginEng"
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
         <Route path="/eng" element={ <HomeEng />} />
         <Route path="/book-eng/:id" element={ <BookEng /> } />
         <Route path="/reg-eng" element={ <RegisterEng /> } />
+        <Route path="/log-eng" element={ <LoginEng /> } />
       </Routes>
     </>
   )

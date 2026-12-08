@@ -1,11 +1,14 @@
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.decorators import api_view
 
 from .models import Book
 from .serializers import BookSerializer
 
 from django.contrib.auth.models import User
 from .serializers import userSerializer
+
+from rest_framework_simplejwt.tokens import RefreshToken
 
 # User view
 class userView(APIView):
@@ -22,11 +25,13 @@ class userView(APIView):
                 user = User.objects.get(username=username)
 
                 if not user.check_password(password):
-                    return Response("Неправильный пароль", status=400)
+                    return Response("Неправильный пароль", status=404)
 
-                serializer = userSerializer(user)
+                token = RefreshToken.for_user(user)
 
-                return Response(serializer.data, status=200)
+                return Response({
+                    "token": str(token.access_token)                    
+                }, status=200)
             
             except User.DoesNotExist:
                 return Response("Данного пользователя не существует", status=404)
@@ -72,7 +77,7 @@ class userView(APIView):
 
         serializer = userSerializer(updatedUser)
 
-        return Response(serializer.data, status=200)
+        return Response(serializer.data, status=201)
 
     def delete(self, request, id):
         data = User.objects.filter(id=id)
@@ -83,6 +88,22 @@ class userView(APIView):
         data.delete()
 
         return Response("Пользователь успешно удален", status=200)
+
+# Get profile user
+@api_view(["GET"])
+def profile(request):
+    if not hasattr(request, "jwt_user"):
+        return Response(
+            {"message": "Вы не авторизованы"},
+            status=401
+        )
+
+    user = request.jwt_user
+
+    return Response({
+        "id": user.id,
+        "username": user.username
+    })    
 
 # Book view
 class BookView(APIView):

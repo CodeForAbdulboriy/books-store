@@ -12,6 +12,10 @@ class JWTMiddleware:
 
     def __call__(self, request):
 
+        # Пропускаем Django Admin
+        if request.path.startswith("/admin/"):
+            return self.get_response(request)
+
         public_paths = [
             "/api/user/get/",
             "/api/user/post/",

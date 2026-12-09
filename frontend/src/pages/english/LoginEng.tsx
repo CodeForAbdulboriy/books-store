@@ -42,7 +42,7 @@ const LoginEng = () => {
                     })
                     .then((response) => {
                         sessionStorage.setItem("user", JSON.stringify(response))
-                        navigate("/profile")
+                        navigate("/profile-eng")
                     })
                     .catch((error) => {
                         setError(error.message || "Error retrieving profile")

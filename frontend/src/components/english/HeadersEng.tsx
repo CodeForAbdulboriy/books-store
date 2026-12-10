@@ -145,7 +145,7 @@ const Header = () => {
                     )}
 
                     <Link
-                        to="/catalog"
+                        to="/catalog-eng"
                         className="flex flex-col items-center justify-center gap-1 w-24"
                     >
                         <ChartBarDecreasing size={40} />

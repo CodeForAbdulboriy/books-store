@@ -3,6 +3,18 @@ import { useState, useEffect } from "react"
 import { User, ChartBarDecreasing, Languages } from "lucide-react"
 
 const Header = () => {
+    type userType = {
+        id: number,
+        username: string
+    }
+
+    const [user, setUser] = useState<userType | null>(() => {
+        const info = sessionStorage.getItem("user")
+        return info ? JSON.parse(info) : null
+    })
+
+    const checkUser = typeof user?.id === "number"
+
     type apiDataType = {
         id: string,
         image: string,
@@ -102,22 +114,50 @@ const Header = () => {
                 </div>
 
                 <div className="
-                    flex justify-center gap-20
-                    md:gap-10 shrink-0
+                    flex items-center justify-center
+                    gap-6 sm:gap-8
+                    shrink-0
                 ">
-                    <Link to="/reg-eng" className="text-center">
-                        <User className="mx-auto" />
-                        <h1 className="text-sm">Registration</h1>
+                    {checkUser ? (
+                        <Link
+                            to="/profile-eng"
+                            className="flex flex-col items-center justify-center gap-1 w-24"
+                        >
+                            <div className="
+                                w-10 h-10 rounded-full
+                                bg-blue-600
+                                flex items-center justify-center
+                                text-white font-bold text-lg
+                                uppercase shadow-md
+                            ">
+                                {user?.username?.charAt(0)}
+                            </div>
+                            <span className="text-sm">Profile</span>
+                        </Link>
+                    ) : (
+                        <Link
+                            to="/reg"
+                            className="flex flex-col items-center justify-center gap-1 w-24"
+                        >
+                            <User size={40} />
+                            <span className="text-sm">Registration</span>
+                        </Link>
+                    )}
+
+                    <Link
+                        to="/catalog"
+                        className="flex flex-col items-center justify-center gap-1 w-24"
+                    >
+                        <ChartBarDecreasing size={40} />
+                        <span className="text-sm">Catalog</span>
                     </Link>
 
-                    <Link to="/catalog" className="text-center">
-                        <ChartBarDecreasing className="mx-auto" />
-                        <h1 className="text-sm">Catalog</h1>
-                    </Link>
-
-                    <Link to="/" className="text-center">
-                        <Languages className="mx-auto" />
-                        <h1 className="text-sm">Русская версия</h1>
+                    <Link
+                        to="/"
+                        className="flex flex-col items-center justify-center gap-1 w-24"
+                    >
+                        <Languages size={40} />
+                        <span className="text-sm whitespace-nowrap">Русская версия</span>
                     </Link>
                 </div>
 

@@ -2,7 +2,7 @@ import Header from "../components/Header"
 
 import { useEffect, useState } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { ShoppingCart, BookOpen, ArrowLeft, Check, X, Truck, ShieldCheck } from "lucide-react"
+import { ShoppingCart, BookOpen, ArrowLeft } from "lucide-react"
 
 const Book = () => {
     const { id } = useParams()
@@ -173,7 +173,7 @@ const Book = () => {
                                 className="w-full flex items-center justify-center gap-3 py-4 rounded-lg bg-white text-[#171717] font-semibold hover:bg-gray-200 transition disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed"
                             >
                                 <ShoppingCart size={19} />
-                                Добавить в корзину
+                                Купить
                             </button>
 
                             <p className="text-xs text-gray-500 text-center mt-6 leading-6">

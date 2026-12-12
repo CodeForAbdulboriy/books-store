@@ -173,7 +173,7 @@ const Book = () => {
                                     className="w-full flex items-center justify-center gap-3 py-4 rounded-lg bg-white text-[#171717] font-semibold hover:bg-gray-200 transition disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed"
                                 >
                                     <ShoppingCart size={19} />
-                                    Add to Cart
+                                    Buy
                                 </button>
 
                                 <p className="text-xs text-gray-500 text-center mt-6 leading-6">
